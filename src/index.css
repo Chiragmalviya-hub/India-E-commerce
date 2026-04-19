@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #F1ECE1;
+  --paper-alt: #E9E3D6;
+  --card: #F9F5EB;
+  --ink: #1A1612;
+  --ink-muted: #5C554C;
+  --ink-faint: #8C8578;
+  --rule: #D9D2C2;
+  --terracotta: #B8321A;
+  --terracotta-deep: #8A2612;
+  --forest: #1F4037;
+  --gold: #B38F3E;
+  --gold-light: #D4B667;
+  --positive: #1F4037;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+* { box-sizing: border-box; }
+
+::selection { background: var(--terracotta); color: var(--paper); }
+
+/* ─── Paper texture overlay ─────────────────────────────── */
+.paper-texture::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(var(--rule) 0.5px, transparent 0.5px);
+  background-size: 20px 20px;
+  z-index: 0;
+}
+
+@media (max-width: 640px) {
+  .paper-texture::before {
+    background-size: 14px 14px;
+    opacity: 0.25;
+  }
+}
+
+/* ─── Scrollbars ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--paper-alt); }
+::-webkit-scrollbar-thumb { background: var(--ink-faint); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink); }
+
+/* ─── Hide scrollbar but keep functionality ──────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Focus states ─────────────────────────────────────── */
+input:focus, button:focus, select:focus { outline: none; }
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+/* ─── Recharts text responsiveness ────────────────────────── */
+.recharts-text { font-family: "JetBrains Mono", ui-monospace, monospace !important; }
+
+@media (max-width: 640px) {
+  .recharts-text { font-size: 10px !important; }
+}
+
+/* ─── Accordion/transition smoothing ───────────────────── */
+.smooth { transition: all 220ms cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ─── Touch targets ─────────────────────────────────────── */
+@media (hover: none) and (pointer: coarse) {
+  button, [role="button"] {
+    min-height: 44px;
+  }
+}
